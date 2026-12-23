@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#210d20">
+<title>For Judy ❤️</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:#fff4f7;background:radial-gradient(circle at 20% 10%,#6e294e 0,transparent 35%),radial-gradient(circle at 90% 80%,#4b214e 0,transparent 38%),linear-gradient(145deg,#160d20,#32142b 55%,#170e22);display:grid;place-items:center;padding:24px;overflow-x:hidden}
+.card{width:min(100%,570px);padding:clamp(25px,6vw,48px);border:1px solid #ffffff2b;border-radius:28px;background:#ffffff0d;box-shadow:0 25px 90px #0008;backdrop-filter:blur(8px);text-align:center;position:relative;z-index:2}
+.rose{font-size:42px;filter:drop-shadow(0 4px 12px #ff7ca8)}h1{font-size:clamp(2rem,8vw,3.2rem);margin:8px 0;color:#ffd0df;font-weight:normal}h2{font-weight:normal;color:#ffe3eb;font-size:1.25rem}
+p{font-size:1.12rem;line-height:1.8;color:#fff0f4;margin:18px 0}.small{font-size:.95rem;color:#e8cbd7}
+button{border:0;border-radius:999px;padding:15px 25px;margin:10px 6px;font-size:1rem;font-weight:bold;cursor:pointer;background:#f7b4cb;color:#42172d;box-shadow:0 8px 24px #0004}
+button.secondary{background:#ffffff18;color:#fff;border:1px solid #ffffff40}
+.hidden{display:none}.heart{position:fixed;bottom:-40px;opacity:0;animation:float 9s linear infinite;z-index:1;pointer-events:none}
+@keyframes float{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.7}90%{opacity:.5}100%{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+hr{border:0;border-top:1px solid #ffffff30;margin:25px 0}.signature{font-style:italic;color:#ffd0df;font-size:1.25rem}
+#reply{font-size:1.25rem;color:#ffd0df;line-height:1.7;margin-top:20px}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="rose">🌹</div>
+  <h1>I'm truly sorry, Judy</h1>
+  <h2>Please read this with your heart…</h2>
+  <p>I know that saying “sorry” cannot erase the hurt, and I don't expect a few words to make everything okay.</p>
+  <p>If my words or actions made you feel unimportant, sad, or hurt, I am genuinely sorry. You deserved patience, kindness, and understanding from me.</p>
+  <p>I cannot change what has already happened. But I can listen, learn from my mistakes, and try to do better—not just promise it.</p>
+  <p>Please don't feel pressured to forgive me right away. Your feelings matter, and I'll respect the time and space you need.</p>
+  <hr>
+  <p class="signature">You mean so much to me. ❤️</p>
+  <p class="small">Whenever you're ready, I'd be grateful for a chance to make things right.</p>
+  <button id="forgive">I hear you ❤️</button>
+  <button class="secondary" id="music">Play gentle music ♪</button>
+  <div id="reply" class="hidden">Thank you for reading, Judy. Whatever you feel, you deserve honesty, care, and respect. ❤️</div>
+  <p class="small" style="margin-bottom:0">Made with a sincere heart.</p>
+</main>
+<script>
+const emojis=['💗','💕','❤️','💖','🌸'];
+for(let i=0;i<18;i++){let e=document.createElement('span');e.className='heart';e.textContent=emojis[i%emojis.length];e.style.left=(Math.random()*100)+'vw';e.style.animationDelay=(Math.random()*9)+'s';e.style.animationDuration=(7+Math.random()*7)+'s';e.style.fontSize=(16+Math.random()*22)+'px';document.body.appendChild(e)}
+document.getElementById('forgive').addEventListener('click',()=>{document.getElementById('reply').classList.remove('hidden');document.getElementById('forgive').textContent='Sending you love ❤️'});
+// Browsers block autoplay; this button starts a gentle synthesized melody only after a tap.
+let audioCtx=null, playing=false, timer=null;
+document.getElementById('music').addEventListener('click',()=>{
+ const btn=document.getElementById('music');
+ if(playing){clearInterval(timer);playing=false;btn.textContent='Play gentle music ♪';return}
+ audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ const notes=[261.63,329.63,392,329.63,293.66,349.23,392,349.23];let n=0;
+ function play(){let osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=notes[n++%notes.length];gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.045,audioCtx.currentTime+.08);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.7);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.72)}
+ play();timer=setInterval(play,850);playing=true;btn.textContent='Pause music ♪';
+});
+</script>
+</body>
+</html>
